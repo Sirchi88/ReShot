@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Voltwerk</title>
+<meta name="claude:search" content="Voltwerk ist eine Lern-App zum Auffrischen der Elektrotechnik-Grundlagen: Strom, Ohmsches Gesetz, Reihen- und Parallelschaltung, Wechsel- und Drehstrom, Hausinstallation, Absicherung, FI-Schutzschalter, Schutzmaßnahmen, Lichtschaltungen und die 5 Sicherheitsregeln. Man liest kurze Lektionen, beantwortet Quizfragen, rechnet im Trainer, spielt Blitzrunden und probiert ein interaktives Schaltungs-Labor aus. Schwarz-gelbes Design im Warnschild-Look, ähnlich einer Schulungs- oder Lernkarten-App für Elektriker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#start" aria-label="Voltwerk Startseite">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 38 36H2z" fill="#ffd400" stroke="#0b0b0c" stroke-width="2" stroke-linejoin="round"/><path d="M22 12 13 26h6l-2 8 9-13h-6z" fill="#0b0b0c"/></svg>
+      VOLTWERK
+    </a>
+    <nav class="nav" id="nav">
+      <a href="#start" data-v="start">Lernpfad</a>
+      <a href="#labor" data-v="labor">Labor</a>
+      <a href="#training" data-v="training">Training</a>
+      <a href="#pruefung" data-v="pruefung">Prüfung</a>
+      <a href="#formeln" data-v="formeln">Formeln</a>
+    </nav>
+    <div class="xp" id="xp" aria-live="polite"></div>
+  </div>
+</header>
+<main id="view">
+  <section class="hero band"><div class="wrap"><div><h1>Voltwerk</h1><p class="lead">Elektrik-Grundlagen auffrischen: Lektionen, Labor, Übungen und Prüfung.</p></div></div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <p>Voltwerk ist eine Lern-App zum Auffrischen. Sie ersetzt keine Ausbildung, keine Normen (DIN VDE) und keine Elektrofachkraft. Zahlenwerte sind teils vereinfacht oder typische Richtwerte.</p>
+    <div class="row"><button class="btn ghost" id="reset">Fortschritt zurücksetzen</button></div>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+<script src="content.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
