@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#121820">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="ReShot">
+  <title>ReShot</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ============ START ============ -->
+<section id="screen-start" class="screen active">
+  <div class="start-inner">
+    <img src="icons/logo.svg" alt="" class="start-logo">
+    <h1>ReShot</h1>
+    <p class="tagline">Vorher-Foto laden, exakt gleich neu fotografieren, vergleichen.</p>
+    <button id="btn-pick-old" class="btn primary big">Vorher-Foto wählen</button>
+    <input id="file-old" type="file" accept="image/*" hidden>
+  </div>
+</section>
+
+<!-- ============ AUSRICHTEN ============ -->
+<section id="screen-align" class="screen">
+  <header class="bar">
+    <button id="btn-align-back" class="icon-btn" aria-label="Zurück">✕</button>
+    <div class="bar-tools">
+      <button id="tg-grid" class="chip" aria-pressed="false">Raster</button>
+      <button id="tg-edges" class="chip" aria-pressed="false">Kanten</button>
+      <button id="tg-level" class="chip" aria-pressed="false">Waage</button>
+      <button id="btn-lens" class="chip hidden">1×</button>
+    </div>
+  </header>
+
+  <div class="stage-wrap" id="align-wrap">
+    <div class="frame" id="align-frame">
+      <video id="video" playsinline muted autoplay></video>
+      <img id="ov-photo" class="overlay" alt="">
+      <canvas id="ov-edges" class="overlay hidden"></canvas>
+      <svg id="grid" class="grid hidden" viewBox="0 0 300 300" preserveAspectRatio="none">
+        <path d="M100 0V300M200 0V300M0 100H300M0 200H300" />
+        <path class="fine" d="M50 0V300M150 0V300M250 0V300M0 50H300M0 150H300M0 250H300" />
+      </svg>
+      <div id="level" class="level hidden">
+        <div class="level-line"></div>
+        <div class="level-readout"><span id="lv-roll">–</span><span id="lv-pitch">–</span></div>
+      </div>
+      <div id="cam-msg" class="cam-msg hidden"></div>
+    </div>
+    <div id="rotate-hint" class="rotate-hint hidden">Vorher-Foto ist im Querformat: Handy quer halten</div>
+  </div>
+
+  <footer class="controls">
+    <div class="slider-row">
+      <span class="lbl">Transparenz</span>
+      <input id="opacity" type="range" min="0" max="100" value="50">
+      <span id="opacity-val" class="val">50%</span>
+    </div>
+    <div class="shutter-row">
+      <button id="btn-from-lib" class="side-btn" aria-label="Nachher-Foto aus Mediathek">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M6 17l4-5 3 3 2-2 3 4"/><circle cx="16" cy="8.5" r="1.5"/></svg>
+        <span>Mediathek</span>
+      </button>
+      <button id="btn-shutter" class="shutter" aria-label="Auslösen"></button>
+      <button id="btn-peek" class="side-btn" aria-label="Vorher-Foto voll anzeigen (gedrückt halten)">
+        <svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+        <span>Halten</span>
+      </button>
+    </div>
+    <input id="file-new" type="file" accept="image/*" hidden>
+  </footer>
+</section>
+
+<!-- ============ VERGLEICHEN ============ -->
+<section id="screen-compare" class="screen">
+  <header class="bar">
+    <button id="btn-compare-back" class="text-btn">‹ Neu aufnehmen</button>
+    <button id="btn-export" class="btn primary small">Sichern</button>
+  </header>
+
+  <div class="stage-wrap" id="compare-wrap">
+    <canvas id="preview"></canvas>
+  </div>
+
+  <footer class="controls">
+    <div id="fade-row" class="slider-row hidden">
+      <span class="lbl">Vorher</span>
+      <input id="fade" type="range" min="0" max="100" value="50">
+      <span class="lbl right">Nachher</span>
+    </div>
+    <div id="adjust-row" class="slider-row hidden">
+      <span class="lbl">Deckkraft</span>
+      <input id="adjust-opacity" type="range" min="0" max="100" value="50">
+      <button id="btn-adjust-reset" class="chip">Reset</button>
+    </div>
+    <p id="adjust-hint" class="hint hidden">Ziehen = verschieben · zwei Finger = zoomen &amp; drehen</p>
+    <div class="effects" id="effects">
+      <button class="effect active" data-effect="wipe">Schieber</button>
+      <button class="effect" data-effect="fade">Überblenden</button>
+      <button class="effect" data-effect="side">Nebeneinander</button>
+      <button class="effect" data-effect="stack">Untereinander</button>
+      <button class="effect" data-effect="blink">Blinken</button>
+    </div>
+    <button id="btn-adjust" class="btn ghost">Feinjustieren</button>
+  </footer>
+</section>
+
+<!-- ============ EXPORT-SHEET ============ -->
+<div id="sheet" class="sheet hidden">
+  <div class="sheet-backdrop" data-close></div>
+  <div class="sheet-panel">
+    <div class="sheet-grip"></div>
+
+    <div id="sheet-menu">
+      <h2>Sichern</h2>
+      <button class="sheet-item" data-export="singles"><b>Einzelfotos</b><small>Vorher und Nachher als zwei Fotos</small></button>
+      <button class="sheet-item" data-export="combo"><b>Vergleichsbild</b><small id="combo-desc">Mit aktuellem Effekt</small></button>
+      <div class="sheet-group">
+        <b>Video</b>
+        <div class="seg" id="seg-veffect">
+          <button data-v="wipe" class="on">Schieber</button>
+          <button data-v="fade">Überblenden</button>
+          <button data-v="blink">Blinken</button>
+        </div>
+        <div class="seg" id="seg-vspeed">
+          <button data-s="fast">Schnell</button>
+          <button data-s="medium" class="on">Mittel</button>
+          <button data-s="slow">Langsam</button>
+        </div>
+        <button class="btn primary" data-export="video">Video erstellen</button>
+      </div>
+      <p class="sheet-note">Weitere Formate (1:1, 9:16 …) und Beschriftungen folgen.</p>
+    </div>
+
+    <div id="sheet-busy" class="hidden">
+      <h2 id="busy-title">Wird erstellt …</h2>
+      <div class="progress"><div id="progress-bar"></div></div>
+    </div>
+
+    <div id="sheet-result" class="hidden">
+      <h2 id="result-title">Fertig</h2>
+      <div id="result-preview" class="result-preview"></div>
+      <button id="btn-share" class="btn primary">In Fotos sichern / Teilen</button>
+      <button class="btn ghost" data-back>Zurück</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
