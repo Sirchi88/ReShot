@@ -49,8 +49,8 @@ export function captureVideoFrame(video, aspect, maxSide = MAX_SIDE) {
   return c;
 }
 
-/** Kantenbild (Sobel) als transparentes Canvas in Mint. */
-export function computeEdges(src, color = [159, 226, 207]) {
+/** Kantenbild (Sobel) als transparentes Canvas in Himbeerpink. */
+export function computeEdges(src, color = [224, 36, 94]) {
   const maxSide = 900;
   const s = Math.min(1, maxSide / Math.max(src.width, src.height));
   const w = Math.round(src.width * s), h = Math.round(src.height * s);

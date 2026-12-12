@@ -1,6 +1,6 @@
 // Zeichnet Vorher/Nachher-Kombinationen – für Vorschau, Bild- und Video-Export gleich.
 
-export const BG = '#121820';
+export const BG = '#111111';
 
 export const IDENTITY = () => ({ tx: 0, ty: 0, scale: 1, rot: 0 });
 
@@ -103,9 +103,10 @@ function drawWipeLine(ctx, x, W, H, handle) {
   ctx.fillRect(x - lw / 2, 0, lw, H);
   if (handle) {
     const r = Math.max(10, Math.min(W, H) * 0.045);
+    ctx.fillStyle = '#C0D69B';
     ctx.beginPath(); ctx.arc(x, H / 2, r, 0, Math.PI * 2); ctx.fill();
     ctx.shadowBlur = 0;
-    ctx.fillStyle = '#121820';
+    ctx.fillStyle = '#111111';
     const a = r * 0.38;
     ctx.beginPath();
     ctx.moveTo(x - r * 0.18, H / 2 - a); ctx.lineTo(x - r * 0.62, H / 2); ctx.lineTo(x - r * 0.18, H / 2 + a);

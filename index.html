@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-  <meta name="theme-color" content="#121820">
+  <meta name="theme-color" content="#111111">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -18,11 +18,18 @@
 
 <!-- ============ START ============ -->
 <section id="screen-start" class="screen active">
-  <div class="start-inner">
+  <nav class="start-nav">
+    <span class="brand">ReShot</span>
+    <span class="nav-links"><span>Vorher</span><span>Nachher</span><span>Video</span></span>
+  </nav>
+  <div class="start-hero">
     <img src="icons/logo.svg" alt="" class="start-logo">
-    <h1>ReShot</h1>
-    <p class="tagline">Vorher-Foto laden, exakt gleich neu fotografieren, vergleichen.</p>
-    <button id="btn-pick-old" class="btn primary big">Vorher-Foto wählen</button>
+    <h1>RESHOT</h1>
+    <p class="claim">Vorher. Nachher.</p>
+  </div>
+  <div class="start-foot">
+    <p class="meta">Gleicher Winkel <i>·</i> Gleiche Höhe</p>
+    <button id="btn-pick-old" class="btn primary big">Vorher-Foto wählen <span class="arrow">→</span></button>
     <input id="file-old" type="file" accept="image/*" hidden>
   </div>
 </section>
@@ -82,7 +89,7 @@
 <section id="screen-compare" class="screen">
   <header class="bar">
     <button id="btn-compare-back" class="text-btn">‹ Neu aufnehmen</button>
-    <button id="btn-export" class="btn primary small">Sichern</button>
+    <button id="btn-export" class="btn primary small">Sichern <span class="arrow">→</span></button>
   </header>
 
   <div class="stage-wrap" id="compare-wrap">
@@ -120,7 +127,8 @@
 
     <div id="sheet-menu">
       <h2>Sichern</h2>
-      <button class="sheet-item" data-export="singles"><b>Einzelfotos</b><small>Vorher und Nachher als zwei Fotos</small></button>
+      <button class="sheet-item" data-export="new"><b>Nur Nachher-Foto</b><small>Das neue Foto – das Vorher-Foto hast du ja schon</small></button>
+      <button class="sheet-item" data-export="singles"><b>Vorher + Nachher</b><small>Beide als einzelne Fotos</small></button>
       <button class="sheet-item" data-export="combo"><b>Vergleichsbild</b><small id="combo-desc">Mit aktuellem Effekt</small></button>
       <div class="sheet-group">
         <b>Video</b>
@@ -134,7 +142,7 @@
           <button data-s="medium" class="on">Mittel</button>
           <button data-s="slow">Langsam</button>
         </div>
-        <button class="btn primary" data-export="video">Video erstellen</button>
+        <button class="btn primary" data-export="video">Video erstellen <span class="arrow">→</span></button>
       </div>
       <p class="sheet-note">Weitere Formate (1:1, 9:16 …) und Beschriftungen folgen.</p>
     </div>

@@ -506,7 +506,10 @@ document.querySelectorAll('[data-export]').forEach(btn => btn.addEventListener('
   sheetView('busy');
   try {
     let files;
-    if (kind === 'singles') {
+    if (kind === 'new') {
+      const b = await renderToBlob('new');
+      files = [new File([b], `reshot-${ts}-nachher.jpg`, { type: 'image/jpeg' })];
+    } else if (kind === 'singles') {
       const a = await renderToBlob('old');
       $('progress-bar').style.width = '50%';
       const b = await renderToBlob('new');
@@ -562,7 +565,7 @@ function showResult(files, kind) {
   });
   result = { files, urls };
   $('result-title').textContent =
-    kind === 'singles' ? 'Vorher & Nachher' : kind === 'combo' ? 'Vergleichsbild' : 'Video';
+    kind === 'new' ? 'Nachher-Foto' : kind === 'singles' ? 'Vorher & Nachher' : kind === 'combo' ? 'Vergleichsbild' : 'Video';
   sheetView('result');
 }
 

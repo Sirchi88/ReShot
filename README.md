@@ -13,7 +13,7 @@ Web-App (PWA) für das iPhone – kein App Store, kein Build-Schritt.
    - Alternativ Nachher-Foto aus der **Mediathek**
 3. **Vergleichen:** Schieber, Überblenden, Nebeneinander, Untereinander, Blinken.
    **Feinjustieren**: Nachher-Foto verschieben, zoomen, drehen bis es deckungsgleich ist.
-4. **Sichern:** Einzelfotos (Vorher + Nachher), Vergleichsbild oder Video
+4. **Sichern:** nur Nachher-Foto, Vorher + Nachher, Vergleichsbild oder Video
    (Schieber / Überblenden / Blinken – schnell, mittel, langsam).
 
 ## Auf dem iPhone nutzen
@@ -35,3 +35,7 @@ python3 -m http.server 8000
 - `js/video.js` – Video-Aufnahme per MediaRecorder
 - `sw.js`, `manifest.webmanifest` – Offline & Home-Bildschirm
 - `icons/` – Logo (SVG) und App-Icons
+
+## Design
+Farben: Pistazie `#C0D69B`, Tinte `#111111`, Himbeerpink `#E0245E`.
+Große, fette Headlines, kleine gesperrte Großbuchstaben-Labels, Pillen-Buttons in Pink.
